@@ -25,12 +25,13 @@ async function start() {
   const manifest = JSON.parse(await readFile(path.join(folder,'BUILD.json'),'utf8'));
   if (!['full','b-preview'].includes(manifest.mode)) throw new Error('构建模式无效。');
   const build = await verifyBuild(folder,id,manifest.mode);
-  console.log(`已校验 ${build.id}，${build.files.length} 个文件；${build.artworks?.length ?? 1} 幅画稿。`);
+  console.log(`已校验 ${build.releaseVersion || build.id}，${build.files.length} 个文件；${build.artworks?.length ?? 1} 幅画稿。`);
   if (args.includes('--verify-only')) return;
   const port = args.includes('--port') ? args[args.indexOf('--port')+1] : '4173';
   if (!port || !/^\d+$/.test(port) || Number(port) > 65535) throw new Error('端口须为 0 至 65535 的整数。');
   const childArgs = ['tools/serve.mjs','--root',relative,'--port',port];
   if (args.includes('--open')) childArgs.push('--open');
+  if (args.includes('--auto-port')) childArgs.push('--auto-port');
   const child = spawn(process.execPath,childArgs,{cwd:project,stdio:'inherit',windowsHide:true});
   child.on('error',error => {console.error(error.message);process.exitCode=1;});
   child.on('exit',(code,signal) => {process.exitCode = signal === 'SIGINT' ? 0 : code ?? 1;});

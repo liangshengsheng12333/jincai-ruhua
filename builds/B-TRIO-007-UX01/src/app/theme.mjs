@@ -1,8 +1,9 @@
-// 页面配色：素笺（米白）/ 金笺（暖褐）。选择存在本机，首屏由 index.html 的内联脚本先定档。
+import {paperPalettes} from '../shared/paper-palettes.mjs';
+
 const KEY = 'jincai:theme';
 export const THEMES = [
-  {id: 'plain', name: '素笺', hint: '素笺：明亮细腻的米白纸'},
-  {id: 'antique', name: '金笺', hint: '金笺：暖褐旧纸，描金细线'}
+  {id: 'plain', name: '素笺', hint: '米白细纹纸'},
+  {id: 'antique', name: '金笺', hint: '暖金纸色，细金边'}
 ];
 const DEFAULT_THEME = 'antique';
 
@@ -13,13 +14,20 @@ export function currentTheme() {
 
 export function applyTheme(id, {persist = true} = {}) {
   if (!THEMES.some(item => item.id === id)) id = DEFAULT_THEME;
-  document.documentElement.setAttribute('data-theme', id);
+  const root = document.documentElement;
+  const palette = paperPalettes[id];
+  root.dataset.theme = id;
+  root.style.setProperty('--paper-color', palette.paper);
+  root.style.setProperty('--paper-ink', palette.ink);
+  root.style.setProperty('--paper-rule', palette.line);
+  root.style.setProperty('--paper-grain', `url("${palette.texture}")`);
+  root.style.setProperty('--paper-grain-opacity', String(palette.textureAlpha));
   for (const item of THEMES) {
     const link = document.getElementById('theme-' + item.id);
     if (link) link.disabled = item.id !== id;
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', id === 'antique' ? '#d9b57e' : '#f7f5ee');
+  if (meta) meta.setAttribute('content', palette.paper);
   if (persist) {
     try { localStorage.setItem(KEY, id); } catch {}
   }
@@ -30,15 +38,19 @@ export function applyTheme(id, {persist = true} = {}) {
 }
 
 export function createThemeSwitch() {
+  const selected = currentTheme();
   const group = document.createElement('div');
   group.className = 'theme-switch';
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', '页面配色');
+  group.setAttribute('aria-label', '选择纸笺');
   for (const item of THEMES) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-switch__opt';
     button.dataset.themeSet = item.id;
+    button.setAttribute('aria-pressed', String(selected === item.id));
+    button.style.setProperty('--sample-paper', paperPalettes[item.id].paper);
+    button.style.setProperty('--sample-rule', paperPalettes[item.id].line);
     button.title = item.hint;
     const span = document.createElement('span');
     span.textContent = item.name;
@@ -46,6 +58,6 @@ export function createThemeSwitch() {
     button.addEventListener('click', () => applyTheme(item.id));
     group.append(button);
   }
-  applyTheme(currentTheme(), {persist: false});
+  applyTheme(selected, {persist: false});
   return group;
 }

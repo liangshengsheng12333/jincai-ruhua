@@ -72,6 +72,7 @@ export function createPaintingView(ctx) {
       if (ctx.paintStatus.restoredWithoutHistory) controls.append(node('p','wb-help','进度已恢复；刷新前的笔触暂不支持撤销。'));
       function sync() {
         progress.textContent='已添彩 '+Math.floor(covered/r.count*100)+'%'+(state.confirmed?' · 已确认':' · 待确认');
+        progress.classList.toggle('is-ready',!state.confirmed && covered*100>=r.count*85);
         if (confirm) confirm.disabled=covered*100<r.count*85;
         help.textContent=isPaintingComplete(snapshot)?'彩绘完成了，看看你的成画。':state.confirmed?'此处已完成，可以前往尚未完成的画区。':covered*100>=r.count*85?'可以完成此处，也可以继续添彩。':'继续为圈内添彩，达到85%后可完成此处。';
       }

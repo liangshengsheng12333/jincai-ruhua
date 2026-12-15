@@ -21,18 +21,18 @@ const records = [
       "line": "/assets/artworks/lotus-and-carp/line.png",
       "plates": [
         "/assets/artworks/lotus-and-carp/plate-1.png",
-        "/assets/artworks/lotus-and-carp/plate-2.png"
+        "/assets/artworks/lotus-and-carp/registered/plate-2.png"
       ],
       "paint": [
         [
-          "/assets/artworks/lotus-and-carp/paint-1-1.png",
-          "/assets/artworks/lotus-and-carp/paint-1-2.png",
-          "/assets/artworks/lotus-and-carp/paint-1-3.png"
+          "/assets/artworks/lotus-and-carp/registered/paint-1-1.png",
+          "/assets/artworks/lotus-and-carp/registered/paint-1-2.png",
+          "/assets/artworks/lotus-and-carp/registered/paint-1-3.png"
         ],
         [
-          "/assets/artworks/lotus-and-carp/paint-2-1.png",
-          "/assets/artworks/lotus-and-carp/paint-2-2.png",
-          "/assets/artworks/lotus-and-carp/paint-2-3.png"
+          "/assets/artworks/lotus-and-carp/registered/paint-2-1.png",
+          "/assets/artworks/lotus-and-carp/registered/paint-2-2.png",
+          "/assets/artworks/lotus-and-carp/registered/paint-2-3.png"
         ]
       ],
       "trace": "/assets/artworks/lotus-and-carp/trace.png",
@@ -211,7 +211,7 @@ const records = [
         "id": "PROJECT",
         "title": "数字分色与交互简化记录",
         "publisher": "津彩入画项目",
-        "summary": "离线摘要：选定AI原图经确定性像素分色，形成固定浅底、两张套色版与两处各三段彩绘层；各层保持1402×1122同一画布与坐标，零偏移合成与原图逐像素一致。"
+        "summary": "离线摘要：选定AI原图经确定性像素分色，形成固定浅底、两张套色版与两处各三段彩绘层；各层保持1402×1122同一画布与坐标，朱红版在彩绘区连续铺色，双颊与鱼鳞再叠加半透明笔色。"
       }
     ],
     "assetLedger": [
@@ -220,7 +220,7 @@ const records = [
         "name": "overview.png",
         "file": "/assets/artworks/lotus-and-carp/overview.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -230,7 +230,7 @@ const records = [
         "name": "thumbnail.png",
         "file": "/assets/artworks/lotus-and-carp/thumbnail.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -240,7 +240,7 @@ const records = [
         "name": "line.png",
         "file": "/assets/artworks/lotus-and-carp/line.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -250,7 +250,7 @@ const records = [
         "name": "trace.png",
         "file": "/assets/artworks/lotus-and-carp/trace.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -260,7 +260,7 @@ const records = [
         "name": "carve.png",
         "file": "/assets/artworks/lotus-and-carp/carve.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -270,7 +270,7 @@ const records = [
         "name": "plate-1.png",
         "file": "/assets/artworks/lotus-and-carp/plate-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -278,9 +278,9 @@ const records = [
       {
         "id": "plate-2",
         "name": "plate-2.png",
-        "file": "/assets/artworks/lotus-and-carp/plate-2.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/plate-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -288,9 +288,9 @@ const records = [
       {
         "id": "paint-1-1",
         "name": "paint-1-1.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-1-1.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-1-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -298,9 +298,9 @@ const records = [
       {
         "id": "paint-1-2",
         "name": "paint-1-2.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-1-2.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-1-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -308,9 +308,9 @@ const records = [
       {
         "id": "paint-1-3",
         "name": "paint-1-3.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-1-3.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-1-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -318,9 +318,9 @@ const records = [
       {
         "id": "paint-2-1",
         "name": "paint-2-1.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-2-1.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-2-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -328,9 +328,9 @@ const records = [
       {
         "id": "paint-2-2",
         "name": "paint-2-2.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-2-2.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-2-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -338,9 +338,9 @@ const records = [
       {
         "id": "paint-2-3",
         "name": "paint-2-3.png",
-        "file": "/assets/artworks/lotus-and-carp/paint-2-3.png",
+        "file": "/assets/artworks/lotus-and-carp/registered/paint-2-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "用户已确认画稿保留；双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -371,19 +371,19 @@ const records = [
       "thumbnail": "/assets/artworks/peony-and-bird/thumbnail.png",
       "line": "/assets/artworks/peony-and-bird/line.png",
       "plates": [
-        "/assets/artworks/peony-and-bird/plate-1.png",
-        "/assets/artworks/peony-and-bird/plate-2.png"
+        "/assets/artworks/peony-and-bird/registered/plate-1.png",
+        "/assets/artworks/peony-and-bird/registered/plate-2.png"
       ],
       "paint": [
         [
-          "/assets/artworks/peony-and-bird/paint-1-1.png",
-          "/assets/artworks/peony-and-bird/paint-1-2.png",
-          "/assets/artworks/peony-and-bird/paint-1-3.png"
+          "/assets/artworks/peony-and-bird/registered/paint-1-1.png",
+          "/assets/artworks/peony-and-bird/registered/paint-1-2.png",
+          "/assets/artworks/peony-and-bird/registered/paint-1-3.png"
         ],
         [
-          "/assets/artworks/peony-and-bird/paint-2-1.png",
-          "/assets/artworks/peony-and-bird/paint-2-2.png",
-          "/assets/artworks/peony-and-bird/paint-2-3.png"
+          "/assets/artworks/peony-and-bird/registered/paint-2-1.png",
+          "/assets/artworks/peony-and-bird/registered/paint-2-2.png",
+          "/assets/artworks/peony-and-bird/registered/paint-2-3.png"
         ]
       ],
       "trace": "/assets/artworks/peony-and-bird/trace.png",
@@ -561,7 +561,7 @@ const records = [
         "name": "overview.png",
         "file": "/assets/artworks/peony-and-bird/overview.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -571,7 +571,7 @@ const records = [
         "name": "thumbnail.png",
         "file": "/assets/artworks/peony-and-bird/thumbnail.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -581,7 +581,7 @@ const records = [
         "name": "line.png",
         "file": "/assets/artworks/peony-and-bird/line.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -591,7 +591,7 @@ const records = [
         "name": "trace.png",
         "file": "/assets/artworks/peony-and-bird/trace.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -601,7 +601,7 @@ const records = [
         "name": "carve.png",
         "file": "/assets/artworks/peony-and-bird/carve.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -609,9 +609,9 @@ const records = [
       {
         "id": "plate-1",
         "name": "plate-1.png",
-        "file": "/assets/artworks/peony-and-bird/plate-1.png",
+        "file": "/assets/artworks/peony-and-bird/registered/plate-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -619,9 +619,9 @@ const records = [
       {
         "id": "plate-2",
         "name": "plate-2.png",
-        "file": "/assets/artworks/peony-and-bird/plate-2.png",
+        "file": "/assets/artworks/peony-and-bird/registered/plate-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -629,9 +629,9 @@ const records = [
       {
         "id": "paint-1-1",
         "name": "paint-1-1.png",
-        "file": "/assets/artworks/peony-and-bird/paint-1-1.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-1-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -639,9 +639,9 @@ const records = [
       {
         "id": "paint-1-2",
         "name": "paint-1-2.png",
-        "file": "/assets/artworks/peony-and-bird/paint-1-2.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-1-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -649,9 +649,9 @@ const records = [
       {
         "id": "paint-1-3",
         "name": "paint-1-3.png",
-        "file": "/assets/artworks/peony-and-bird/paint-1-3.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-1-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -659,9 +659,9 @@ const records = [
       {
         "id": "paint-2-1",
         "name": "paint-2-1.png",
-        "file": "/assets/artworks/peony-and-bird/paint-2-1.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-2-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -669,9 +669,9 @@ const records = [
       {
         "id": "paint-2-2",
         "name": "paint-2-2.png",
-        "file": "/assets/artworks/peony-and-bird/paint-2-2.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-2-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -679,9 +679,9 @@ const records = [
       {
         "id": "paint-2-3",
         "name": "paint-2-3.png",
-        "file": "/assets/artworks/peony-and-bird/paint-2-3.png",
+        "file": "/assets/artworks/peony-and-bird/registered/paint-2-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -712,19 +712,19 @@ const records = [
       "thumbnail": "/assets/artworks/spring-children/thumbnail.png",
       "line": "/assets/artworks/spring-children/line.png",
       "plates": [
-        "/assets/artworks/spring-children/plate-1.png",
-        "/assets/artworks/spring-children/plate-2.png"
+        "/assets/artworks/spring-children/registered/plate-1.png",
+        "/assets/artworks/spring-children/registered/plate-2.png"
       ],
       "paint": [
         [
-          "/assets/artworks/spring-children/paint-1-1.png",
-          "/assets/artworks/spring-children/paint-1-2.png",
-          "/assets/artworks/spring-children/paint-1-3.png"
+          "/assets/artworks/spring-children/registered/paint-1-1.png",
+          "/assets/artworks/spring-children/registered/paint-1-2.png",
+          "/assets/artworks/spring-children/registered/paint-1-3.png"
         ],
         [
-          "/assets/artworks/spring-children/paint-2-1.png",
-          "/assets/artworks/spring-children/paint-2-2.png",
-          "/assets/artworks/spring-children/paint-2-3.png"
+          "/assets/artworks/spring-children/registered/paint-2-1.png",
+          "/assets/artworks/spring-children/registered/paint-2-2.png",
+          "/assets/artworks/spring-children/registered/paint-2-3.png"
         ]
       ],
       "trace": "/assets/artworks/spring-children/trace.png",
@@ -909,7 +909,7 @@ const records = [
         "name": "overview.png",
         "file": "/assets/artworks/spring-children/overview.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -919,7 +919,7 @@ const records = [
         "name": "thumbnail.png",
         "file": "/assets/artworks/spring-children/thumbnail.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -929,7 +929,7 @@ const records = [
         "name": "line.png",
         "file": "/assets/artworks/spring-children/line.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -939,7 +939,7 @@ const records = [
         "name": "trace.png",
         "file": "/assets/artworks/spring-children/trace.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -949,7 +949,7 @@ const records = [
         "name": "carve.png",
         "file": "/assets/artworks/spring-children/carve.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -957,9 +957,9 @@ const records = [
       {
         "id": "plate-1",
         "name": "plate-1.png",
-        "file": "/assets/artworks/spring-children/plate-1.png",
+        "file": "/assets/artworks/spring-children/registered/plate-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -967,9 +967,9 @@ const records = [
       {
         "id": "plate-2",
         "name": "plate-2.png",
-        "file": "/assets/artworks/spring-children/plate-2.png",
+        "file": "/assets/artworks/spring-children/registered/plate-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -977,9 +977,9 @@ const records = [
       {
         "id": "paint-1-1",
         "name": "paint-1-1.png",
-        "file": "/assets/artworks/spring-children/paint-1-1.png",
+        "file": "/assets/artworks/spring-children/registered/paint-1-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -987,9 +987,9 @@ const records = [
       {
         "id": "paint-1-2",
         "name": "paint-1-2.png",
-        "file": "/assets/artworks/spring-children/paint-1-2.png",
+        "file": "/assets/artworks/spring-children/registered/paint-1-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -997,9 +997,9 @@ const records = [
       {
         "id": "paint-1-3",
         "name": "paint-1-3.png",
-        "file": "/assets/artworks/spring-children/paint-1-3.png",
+        "file": "/assets/artworks/spring-children/registered/paint-1-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -1007,9 +1007,9 @@ const records = [
       {
         "id": "paint-2-1",
         "name": "paint-2-1.png",
-        "file": "/assets/artworks/spring-children/paint-2-1.png",
+        "file": "/assets/artworks/spring-children/registered/paint-2-1.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -1017,9 +1017,9 @@ const records = [
       {
         "id": "paint-2-2",
         "name": "paint-2-2.png",
-        "file": "/assets/artworks/spring-children/paint-2-2.png",
+        "file": "/assets/artworks/spring-children/registered/paint-2-2.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false
@@ -1027,9 +1027,9 @@ const records = [
       {
         "id": "paint-2-3",
         "name": "paint-2-3.png",
-        "file": "/assets/artworks/spring-children/paint-2-3.png",
+        "file": "/assets/artworks/spring-children/registered/paint-2-3.png",
         "version": "DIGITAL-LAYERS-2",
-        "status": "用户已确认画稿保留；九层零偏移合成与原图逐像素一致，网页交互已联测",
+        "status": "双版套色及两处局部添彩按本次进度叠合",
         "provenance": "OpenAI built-in ImageGen 生成 AI 原图（历史提示词与中间修改稿原交付未随包留存），经确定性像素分色生成各层；勾描与刻版为同源教学示意。",
         "use": "仅用于本项目网页展示与工艺教学体验，随源码和静态包离线交付；不作为馆藏复刻或外部图片授权。",
         "canExport": false

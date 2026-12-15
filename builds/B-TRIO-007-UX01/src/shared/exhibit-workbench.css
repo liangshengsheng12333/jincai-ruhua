@@ -1,0 +1,82 @@
+#app[data-view="artwork"] {
+  & .topbar .mast, & .app-footer, & .session-bar {
+    border-color: var(--line);
+  }
+
+  & .wordmark { color: var(--ink); }
+  & .imprint {
+    background: var(--accent);
+    color: var(--light-paper);
+    box-shadow: none;
+  }
+  & .source-button {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  & .session-bar :is(button, select) {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+  & .session-bar :is(button, select):hover:not(:disabled) { border-color: var(--accent); }
+  & .session-bar button:disabled { color: var(--muted); }
+  & .session-bar .skip-motion {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  & .wb {
+    --wb-charcoal: var(--ink);
+    --wb-line: var(--line);
+    --wb-color: var(--accent);
+    --wb-fern: var(--leaf);
+    --wb-muted: var(--muted);
+    --wb-paper: var(--paper);
+    --wb-song: var(--serif);
+  }
+
+  & .wb .wb-mat {
+    background: var(--exhibit-mat);
+    border-color: var(--paper-rule);
+    box-shadow: var(--mat-rule), 0 14px 28px -23px rgb(63 42 26 / 38%);
+  }
+
+  & .wb-controls {
+    padding: clamp(12px, 2vw, 24px);
+    border-top: 2px solid var(--paper-rule);
+    background: var(--reading-surface);
+  }
+
+  & .wb .wb-primary:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--light-paper);
+    box-shadow: none;
+  }
+  & .wb .wb-primary:hover:not(:disabled) { background: #852b20; }
+  & .wb .wb-btn:disabled {
+    color: var(--muted);
+    background: color-mix(in srgb, var(--paper) 86%, var(--paper-rule));
+    border-color: var(--line);
+  }
+
+  & .wb .wb-region-ring { border-color: var(--leaf); }
+  & .wb .wb-version[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--light-paper);
+  }
+}
+
+body:has(#app[data-view="artwork"]) {
+  & dialog {
+    background: var(--paper);
+    border-color: var(--line);
+  }
+  & :is(#notice, #feedback):not(:empty) {
+    border-color: var(--line);
+    background: var(--reading-surface);
+  }
+}

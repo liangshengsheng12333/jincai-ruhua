@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完整作品卡 · 津彩入画</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f5f1e8; color: #302b23; font: 16px/1.5 system-ui,sans-serif }
+  header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem max(1rem,calc((100vw - 64rem) / 2)); border-bottom: 1px solid #bcb29a; background: #f5f1e8 }
+  h1 { font: 600 1.2rem/1.4 "Songti SC","SimSun",serif; margin: 0 }
+  a { padding: .55rem 1rem; background: #852e24; color: white; border-radius: 2px; text-decoration: none }
+  button { display: block; margin: .55rem auto; padding: 0; border: 0; background: transparent; max-width: 100% }
+  button[aria-pressed=true] { width: 1600px; max-width: none }
+  img { display: block; max-width: 100%; height: auto; width: min(100vw,calc((100dvh - 4.2rem) * .8)); margin: 0 auto; cursor: zoom-in }
+  button[aria-pressed=true] img { width: 1600px; max-width: none; cursor: zoom-out }
+  p { margin: 1rem; text-align: center }
+  [hidden] { display: none }
+</style>
+<header><h1>完整作品卡</h1><a id="save" hidden>另存 PNG</a></header>
+<p id="status" role="status">正在打开完整图片…</p>
+<button id="zoom" type="button" aria-label="按原尺寸查看作品卡" aria-pressed="false" hidden><img id="art" alt="完整作品卡" width="1600" height="2000"></button>
+<script type="module" src="./full-image.mjs"></script>
+</html>

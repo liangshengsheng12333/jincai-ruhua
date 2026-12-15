@@ -1,0 +1,357 @@
+body:has(#app[data-view="gallery"], #app[data-view="artwork"]) {
+  --paper: var(--paper-color);
+  --ink: var(--paper-ink);
+  --line: color-mix(in srgb, var(--paper-rule) 65%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --leaf: var(--ink);
+  --accent: #973426;
+  --focus: var(--accent);
+  --light-paper: #fffbf1;
+  --reading-surface: color-mix(in srgb, var(--paper) 52%, white);
+  --exhibit-mat: color-mix(in srgb, var(--paper) 64%, white);
+  --grain-size: 288px;
+  --mat-rule: inset 0 0 0 0 transparent;
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--paper-grain) top left / var(--grain-size) repeat;
+    opacity: var(--paper-grain-opacity);
+  }
+
+  &::after, & #app::before, & #app::after, & .mast::after { content: none; }
+
+  html[data-theme="antique"] & {
+    --grain-size: 512px;
+    --mat-rule: inset 0 0 0 2px var(--exhibit-mat), inset 0 0 0 3px var(--line);
+  }
+
+  html[data-theme="antique"] &::after {
+    content: '';
+    position: absolute;
+    inset: clamp(3px, .5vw, 9px);
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid var(--line);
+    outline: 0;
+  }
+}
+
+#app[data-view="gallery"] .mast,
+#app[data-view="gallery"] .app-footer {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+#app[data-view="gallery"] .mast {
+  min-height: 66px;
+  border-bottom-width: 1px;
+}
+
+#app[data-view="gallery"] .wordmark {
+  color: var(--ink);
+}
+
+#app[data-view="gallery"] .imprint {
+  background: var(--accent);
+  color: var(--light-paper);
+  box-shadow: none;
+}
+
+#app[data-view="gallery"] .source-button {
+  background: transparent;
+  box-shadow: none;
+}
+
+.gallery-page {
+  --mat-padding: clamp(5px, .56vw, 9px);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.gallery-page .gallery {
+  grid-template-columns: minmax(0, 2.09fr) minmax(300px, 1fr);
+  grid-template-areas: "art label";
+  align-items: center;
+  column-gap: clamp(28px, 5vw, 70px);
+  padding-block: clamp(18px, 3svh, 38px) 10px;
+}
+
+.gallery-label-column {
+  grid-area: label;
+  min-inline-size: 0;
+}
+
+.gallery-page .gallery-title {
+  padding-block-end: 10px;
+  font: 600 18px/1.4 var(--serif);
+  letter-spacing: .14em;
+}
+
+.gallery-page .gallery-selection {
+  position: relative;
+  margin: 0;
+}
+
+.gallery-selection-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gallery-page .gallery-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-block: 1px solid var(--line);
+}
+
+.gallery-page .gallery-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.gallery-page .gallery-choice + .gallery-choice {
+  border-inline-start: 1px solid var(--line);
+}
+
+.gallery-page .gallery-choice:hover {
+  background: var(--reading-surface);
+}
+
+.gallery-page .gallery-choice:has(input:checked) {
+  background: color-mix(in srgb, var(--paper) 91%, var(--accent));
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.gallery-page .gallery-choice:has(input:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gallery-page .gallery-choice .gallery-choice-name {
+  display: block;
+  margin: 0;
+  font: 500 16px/1.35 var(--serif);
+  text-align: center;
+}
+
+.gallery-page .gallery-choice-name::before {
+  content: none;
+}
+
+.gallery-page .gallery-choice[data-phase-state="making"] .gallery-choice-name::after,
+.gallery-page .gallery-choice[data-phase-state="complete"] .gallery-choice-name::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-start: 5px;
+  border-radius: 50%;
+}
+
+.gallery-page .gallery-choice[data-phase-state="making"] .gallery-choice-name::after {
+  border: 1.5px solid var(--accent);
+  background: transparent;
+}
+
+.gallery-page .gallery-choice[data-phase-state="complete"] .gallery-choice-name::after {
+  background: var(--accent);
+}
+
+.gallery-page .gallery-choice:has(input:checked) .gallery-choice-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gallery-page .gallery-controls {
+  margin-block-start: clamp(32px, 7svh, 68px);
+  padding: 0;
+  background: transparent;
+}
+
+.gallery-page .gallery h2 {
+  font: 600 clamp(42px, 4.65vw, 64px)/1.12 var(--serif);
+  letter-spacing: .035em;
+}
+
+.gallery-page .gallery-intro {
+  min-block-size: 2lh;
+  max-width: 22em;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.gallery-page .gallery-progress {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gallery-page .gallery-actions {
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+
+.gallery-page .gallery button:focus-visible,
+.gallery-page .gallery-title:focus-visible,
+.gallery-page .gallery-mount > img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.gallery-page .gallery-start {
+  min-width: 148px;
+  min-height: 50px;
+  padding: 8px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--light-paper);
+  box-shadow: none;
+  font-size: 16px;
+  letter-spacing: .04em;
+}
+
+.gallery-page .gallery-start:hover {
+  background: #852b20;
+}
+
+.gallery-page .gallery-learn,
+.gallery-page .gallery-image-error button {
+  padding-inline: 5px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.gallery-page .gallery-learn:hover,
+.gallery-page .gallery-image-error button:hover {
+  color: var(--accent);
+}
+
+.gallery-page .gallery-artwork {
+  grid-area: art;
+  justify-self: end;
+  inline-size: min(100%, max(440px, calc((100svh - 121px) * 1402 / 1122)));
+  margin: 0;
+}
+
+.gallery-page .gallery-mount {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1402 / 1122;
+  margin: 0;
+  padding: var(--mat-padding);
+  border: 1px solid var(--paper-rule);
+  background: var(--exhibit-mat);
+  box-shadow: var(--mat-rule), 0 20px 30px -22px rgb(63 42 26 / 35%), 0 2px 5px rgb(63 42 26 / 8%);
+}
+
+.gallery-page .gallery-mount > img,
+.gallery-page .gallery-image-error {
+  grid-area: 1 / 1;
+}
+
+.gallery-page .gallery-mount > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  outline: none;
+  box-shadow: none;
+}
+
+.gallery-page .gallery-image-error:not(:has(button:not([hidden]))) {
+  padding: 0;
+}
+
+.gallery-page .gallery-artwork figcaption {
+  justify-content: flex-end;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 860px) {
+  .gallery-page .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "label";
+    reading-flow: grid-rows;
+    gap: clamp(8px, 1.5svh, 14px);
+    max-width: 570px;
+    margin-inline: auto;
+    padding-block: clamp(8px, 1.6svh, 16px) 8px;
+  }
+
+  .gallery-page .gallery-title {
+    padding-block-end: 7px;
+    font-size: 16px;
+  }
+
+  .gallery-page .gallery-choice .gallery-choice-name {
+    font-size: 15px;
+  }
+
+  .gallery-page .gallery-controls {
+    margin-block-start: clamp(8px, 1.6svh, 16px);
+  }
+
+  .gallery-page .gallery h2 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+
+  .gallery-page .gallery-intro {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .gallery-page .gallery-progress {
+    margin-top: 5px;
+  }
+
+  .gallery-page .gallery-actions {
+    margin-top: 5px;
+  }
+
+  .gallery-page .gallery-artwork {
+    justify-self: center;
+    inline-size: min(100%, max(78%, calc((100svh - 416px) * 1402 / 1122)));
+  }
+
+  .gallery-page .gallery-artwork figcaption {
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+}

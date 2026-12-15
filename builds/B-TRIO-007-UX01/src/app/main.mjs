@@ -6,17 +6,23 @@ import {artworks} from '../../content/catalog.mjs';
 import {createEngine, getEntryState, isPaintingComplete} from './engine.mjs';
 import {createResources} from './resources.mjs';
 import {createMotion} from './motion.mjs';
+import {createPrintLayers} from '../features/print-layers/index.mjs';
+import {createBlessing} from '../features/blessing/index.mjs';
 import {createGallery} from './gallery.mjs';
+import {mountOpening} from './opening-scroll.mjs';
 import {aViews} from './edition.mjs';
 import {createPrintingView} from '../features/printing/index.mjs';
 import {createPaintingView} from '../features/painting/index.mjs';
 import {createResultView} from '../features/result/index.mjs';
+import {discardCardDraft} from '../features/result/drafts.mjs';
 
 const labels = {
   idle:'未开始', reading:'读画', preparation:'勾描与刻版', line:'线版',
   'plate-1':'色版一', 'plate-2':'色版二', painting:'局部彩绘', complete:'成画'
 };
 const NAV_KEY = 'jincai-ruhua:v2:nav';
+const OPENING_KEY = 'jincai-ruhua:first-pack:opening-shown';
+const beforeMaking = new Set(['idle','reading','preparation']);
 const sessions = new Map();
 const hints = {printing:false, painting:false};
 const catalogue = new Map(artworks.map(content => [content.artworkId, content]));
@@ -73,8 +79,21 @@ function restoreNavigation() {
     if (saved?.schemaVersion !== '2' || !['gallery','artwork'].includes(saved.view) || !catalogue.has(saved.artworkId)) return;
     route = saved.view;
     selectedId = saved.artworkId;
+    return saved;
   } catch {
     navNotice = '当前进度暂时无法保留，请先不要刷新。';
+  }
+}
+function shouldShowOpening(restoredNavigation) {
+  if (restoredNavigation || root.dataset.view !== 'gallery') return false;
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (navigationType === 'reload' || navigationType === 'back_forward') return false;
+  try {
+    if (sessionStorage.getItem(OPENING_KEY) === '1') return false;
+    sessionStorage.setItem(OPENING_KEY, '1');
+    return sessionStorage.getItem(OPENING_KEY) === '1';
+  } catch {
+    return false;
   }
 }
 function saveNavigation() {
@@ -95,7 +114,9 @@ function getSession(content) {
   if (sessions.has(content.artworkId)) return sessions.get(content.artworkId);
   assertContent(content);
   const resources = createResources(content);
-  const engine = createEngine({content, isReady:phase => resources.ready(phase)});
+  // The engine checks readiness at the current phase, even when START opens the line view directly.
+  const engine = createEngine({content, isReady:phase => resources.ready(beforeMaking.has(phase) ? 'line' : phase)});
+  if (!isPaintingComplete(engine.snapshot)) discardCardDraft(content.artworkId);
   const session = {content, resources, engine, viewState:{comparison:'painting'}};
   session.motion = createMotion(engine, {onChange() {
     if (active !== session || route !== 'artwork') return;
@@ -180,12 +201,17 @@ function openSources() {
   const closeSources = () => { if (dialog === sourcesPanel) dismissDialog?.(); };
   sourcesPanel = openDialog(aViews.sources({content, ui:{closeSources}}), content.title + ' · 图稿与依据');
 }
+function galleryEntry(snapshot) {
+  if (snapshot.phase === 'plate-2' && snapshot.confirmedOffsets.every(Boolean)) return 'printed';
+  return getEntryState(snapshot);
+}
 function enterArtwork() {
   cancelGesture();
   route = 'artwork';
   enterRequested = true;
   review = null;
   report('');
+  if (active && !beforeMaking.has(active.engine.snapshot.phase)) saveNavigation();
   render({focus:true, top:true});
 }
 function openKnowledge() {
@@ -198,7 +224,7 @@ function openKnowledge() {
   heading.append(el('h2', session.content.title + ' · 了解这幅画'), close);
   const body = el('div', undefined, {class:'knowledge-body', 'aria-live':'polite'});
   body.append(el('p', '正在载入画意与工序…'));
-  const start = el('button', {idle:'开始体验',printing:'继续套印',painting:'继续彩绘',complete:'查看成画'}[getEntryState(session.engine.snapshot)], {type:'button', class:'primary'});
+  const start = el('button', {idle:'开始体验',printing:'继续套印',painting:'继续彩绘',complete:'查看成画',printed:'查看套印'}[galleryEntry(session.engine.snapshot)], {type:'button', class:'primary'});
   const actions = el('div', undefined, {class:'knowledge-actions'});
   actions.append(start);
   box.append(heading, body, actions);
@@ -245,7 +271,7 @@ function returnToPainting() {
   const result = active.engine.dispatch({type:'RETURN_TO_PAINTING'});
   if (!result.ok) { report(result.message); return; }
   review = null;
-  active.viewState = {comparison:'painting'};
+  active.viewState.comparison = 'painting';
   render({focus:true, top:true});
 }
 function confirmAction(action, options) {
@@ -257,6 +283,7 @@ function confirmAction(action, options) {
     if (!accepted || active !== session || epoch !== mountEpoch) return;
     const result = session.engine.dispatch(action, {revision});
     if (!result.ok) { report(result.message); return; }
+    if (action.type === 'RESTART' || action.type === 'REDO') discardCardDraft(session.content.artworkId);
     review = null;
     session.viewState = {comparison:'painting'};
     report('');
@@ -333,44 +360,57 @@ function renderToolbar() {
   const completed = {line:snapshot.lineDone, 'plate-1':Boolean(snapshot.confirmedOffsets[0]),
     'plate-2':Boolean(snapshot.confirmedOffsets[1]), painting:isPaintingComplete(snapshot)};
   const past = Object.keys(completed).filter(item => completed[item] && (item !== phase || review));
+  const menu = el('details', undefined, {class:'session-tools'});
+  const summary = el('summary', '工序工具');
+  const panel = el('div', undefined, {class:'session-tools-panel'});
+  menu.append(summary, panel);
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  toolbar.append(menu);
   if (past.length) {
     const select = el('select', undefined, {'aria-label':'回看已完成工序'});
     select.append(el('option', '回看工序', {value:''}));
     past.forEach(item => select.append(el('option', labels[item], {value:item})));
     select.value = review || '';
     select.onchange = () => changeReview(select.value || null);
-    toolbar.append(select);
+    panel.append(select);
     constraintControls.push(select);
   }
   const learn = el('button', '了解画意与工序', {type:'button', class:'quiet'});
   learn.onclick = openKnowledge;
-  toolbar.append(learn);
+  panel.append(learn);
   constraintControls.push(learn);
   if (phase !== 'complete') {
     const help = el('button', '操作帮助', {type:'button', class:'quiet'});
     help.onclick = openHelp;
-    toolbar.append(help);
+    panel.append(help);
     constraintControls.push(help);
   }
   const target = review || phase;
   if (['line','plate-1','plate-2','painting'].includes(target)) {
-    const redo = el('button', '重做' + labels[target], {type:'button', class:'quiet'});
+    const redo = el('button', '重做' + labels[target], {type:'button', class:'quiet redo-btn'});
     redo.onclick = () => requestRedo(target);
-    toolbar.append(redo);
+    toolbar.insertBefore(redo, menu);
     constraintControls.push(redo);
   }
   if (phase !== 'idle') {
     const reset = el('button', phase === 'complete' ? '再体验一次' : '重新开始这幅', {type:'button', class:'quiet reset-btn'});
     reset.onclick = requestRestart;
-    toolbar.append(reset);
+    panel.append(reset);
     constraintControls.push(reset);
   }
   syncLocks();
 }
 function effectFor(content, action, before) {
   if (action.type === 'PRINT_LINE') return {paths:[content.art.line], label:'正在印线'};
-  if (action.type === 'CONFIRM') return {paths:[content.art.plates[before.phase === 'plate-1' ? 0 : 1]], label:'正在印色'};
-  return null;
+  if (action.type !== 'CONFIRM') return null;
+  const plate = before.phase === 'plate-1' ? 0 : 1;
+  if (plate === 1) return {kind:'peel', label:'正在揭纸'};
+  return {paths:[content.art.plates[plate]], label:'正在印色'};
 }
 function context() {
   const session = active;
@@ -399,9 +439,12 @@ function context() {
         return result;
       }
       if (!result.ok) { report(result.message); return result; }
+      if (action.type === 'REDO' || (isPaintingComplete(before) && !isPaintingComplete(session.engine.snapshot))) {
+        discardCardDraft(session.content.artworkId);
+      }
       if (action.type === 'START') {
         audio.playCarve();
-      } else if (action.type === 'LINE') {
+      } else if (action.type === 'PRINT_LINE') {
         audio.playBrushAndPrint();
       } else if (action.type === 'CONFIRM') {
         audio.playConfirmPlate();
@@ -411,7 +454,7 @@ function context() {
         audio.playAlignmentTick();
       } else if (action.type === 'ANSWER') {
         const q = session.content.questions?.find(item => item.id === action.id);
-        if (q && q.answer === action.value) {
+        if (q && q.correctId === action.value) {
           audio.playQuizSuccess();
         } else {
           audio.playQuizRetry();
@@ -420,12 +463,10 @@ function context() {
       if (session.engine.snapshot !== before) {
         const changed = session.engine.snapshot.phase !== before.phase;
         const previous = document.activeElement;
-        if (changed) session.viewState = {comparison:'painting'};
-        if (changed && session.engine.snapshot.phase === 'complete') {
-          audio.playSealStamp();
-        }
+        if (changed) session.viewState.comparison = 'painting';
         report(changed ? '' : result.message);
-        render({focus:true, top:changed, previous, effect:effectFor(session.content, action, before)});
+        const effect = effectFor(session.content, action, before);
+        render({focus:true, top:changed || effect?.kind === 'peel', previous, effect});
       }
       return result;
     },
@@ -471,7 +512,7 @@ function renderGallery(options) {
   const mountEpoch = epoch;
   const phases = new Map();
   for (const content of artworks) {
-    try { phases.set(content.artworkId, getEntryState(getSession(content).engine.snapshot)); }
+    try { phases.set(content.artworkId, galleryEntry(getSession(content).engine.snapshot)); }
     catch { phases.set(content.artworkId, null); }
   }
   active = sessions.get(selectedId) || null;
@@ -489,6 +530,26 @@ function renderGallery(options) {
       if (mountEpoch !== epoch || dialog) return;
       enterArtwork();
     },
+    onShowLayers: phases.get(selectedId) ? label => {
+      if (mountEpoch !== epoch || dialog) return;
+      const contents = createPrintLayers({
+        content:catalogue.get(selectedId),
+        startLabel:label,
+        onClose:() => dismissDialog?.(),
+        onStart:() => dismissDialog?.('accept')
+      });
+      openDialog(contents, catalogue.get(selectedId).title + ' · 拆版合印', accepted => {
+        if (accepted) enterArtwork();
+      }).classList.add('print-layers-dialog');
+    } : undefined,
+    onFindBlessing: phases.get(selectedId) ? () => {
+      if (mountEpoch !== epoch || dialog) return;
+      const startLabel = {printing:'继续套印', painting:'继续彩绘', complete:'查看成画',printed:'查看套印'}[phases.get(selectedId)] || '开始制作';
+      const box = createBlessing({content:catalogue.get(selectedId), startLabel,
+        onClose:() => dismissDialog?.(), onStart:() => dismissDialog?.('accept')});
+      const panel = openDialog(box, catalogue.get(selectedId).title + ' · 画中找祝福', accepted => { if (accepted) enterArtwork(); });
+      panel.classList.add('blessing-dialog');
+    } : undefined,
     onLearn() { if (mountEpoch === epoch && !dialog) openKnowledge(); }
   }));
   restoreFocus(options);
@@ -499,6 +560,7 @@ function render(options = {}) {
   stage.inert = false;
   main.append(message);
   root.dataset.view = route;
+  root.dataset.artwork = selectedId;
   if (route === 'gallery') {
     root.dataset.phase = 'gallery';
     renderToolbar();
@@ -510,17 +572,19 @@ function render(options = {}) {
     renderToolbar();
     updateNotice();
     const session = active;
-    const phase = review || session.engine.snapshot.phase;
+    const snapshot = session.engine.snapshot;
+    const phase = review || snapshot.phase;
     root.dataset.phase = phase;
-    if (['idle','reading','preparation'].includes(phase) && !enterRequested) {
+    if (beforeMaking.has(phase) && !enterRequested) {
       route = 'gallery';
       saveNavigation();
       render({focus:true, focusStart:true});
       return;
     }
-    if (!session.resources.ready(phase)) {
-      loading(session.content.title + ' · 正在载入' + labels[phase] + '…');
-      session.resources.ensure(phase).then(failures => {
+    const resourcePhase = beforeMaking.has(phase) ? 'line' : phase;
+    if (!session.resources.ready(resourcePhase)) {
+      loading(session.content.title + ' · 正在载入' + labels[resourcePhase] + '…');
+      session.resources.ensure(resourcePhase).then(failures => {
         if (mountEpoch !== epoch || active !== session || route !== 'artwork') return;
         if (dialog) { deferredRender = options; return; }
         if (failures.length) {
@@ -531,19 +595,18 @@ function render(options = {}) {
       });
       return;
     }
-    if (['idle','reading','preparation'].includes(phase)) {
-      const started = session.engine.dispatch({type:'START'});
-      if (!started.ok) { report(started.message); return; }
-      enterRequested = false;
-      render({...options, focus:true, top:true});
-      return;
-    }
-    if (enterRequested && phase !== 'complete' && isPaintingComplete(session.engine.snapshot)) {
-      const result = session.engine.dispatch({type:'VIEW_RESULT'});
-      if (!result.ok) { report(result.message); return; }
-      enterRequested = false;
-      render({...options, focus:true, top:true});
-      return;
+    if (enterRequested) {
+      const entry = getEntryState(snapshot);
+      let type;
+      if (entry === 'idle') type = 'START';
+      else if (entry === 'complete' && phase === 'painting') type = 'VIEW_RESULT';
+      if (type) {
+        const result = session.engine.dispatch({type});
+        if (!result.ok) { report(result.message); return; }
+        enterRequested = false;
+        render({...options, focus:true, top:true});
+        return;
+      }
     }
     enterRequested = false;
     saveNavigation();
@@ -557,7 +620,9 @@ function render(options = {}) {
     stage.replaceChildren(page);
     (page.querySelector('.wb-controls, .read-controls, .preparation-actions') || main).append(message);
     restoreFocus(options);
-    if (options.effect) {
+    if (options.effect?.kind === 'peel') {
+      session.motion.playPeel(page.querySelector('.wb-sheet'), {label:options.effect.label, reduced:reduced.matches});
+    } else if (options.effect) {
       const images = [...page.querySelectorAll('.wb-images img')];
       const layers = options.effect.paths.map(src => images.find(img => img.getAttribute('src') === src)).filter(Boolean);
       session.motion.play(layers, {label:options.effect.label, reduced:reduced.matches});
@@ -571,6 +636,9 @@ function render(options = {}) {
 }
 sourcesButton.onclick = openSources;
 skipMotion.onclick = () => active?.motion.skip();
+skipMotion.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && active?.motion.skip()) event.preventDefault();
+});
 reduced.addEventListener('change', () => { if (reduced.matches) active?.motion.skip(); });
 stage.addEventListener('error', event => {
   const image = event.target;
@@ -581,5 +649,25 @@ stage.addEventListener('error', event => {
   ++epoch;
   loading('画稿显示中断', [image.getAttribute('src')], () => render({focus:true})).focus();
 }, true);
-restoreNavigation();
+window.addEventListener('keydown', event => {
+  if (!event.altKey || !event.shiftKey || event.code !== 'KeyR' || dialog || document.querySelector('dialog[open], .opening-scroll')) return;
+  const tag = event.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  event.preventDefault();
+  confirmChoice({
+    title: '清空本场演示进度并重播开卷？',
+    text: '将清除当前标签页三幅画的制作进度与开屏记录，并回到闭卷首页，适合现场演示复原。',
+    confirmLabel: '复原演示'
+  }, accepted => {
+    if (!accepted) return;
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('jincai-ruhua:')) sessionStorage.removeItem(key);
+      }
+    } catch {}
+    location.replace(location.pathname + location.search);
+  });
+});
+const restoredNavigation = restoreNavigation();
 render();
+if (shouldShowOpening(restoredNavigation)) mountOpening({root});

@@ -1,0 +1,38 @@
+.gallery-page .gallery {
+  grid-template-areas: "art selection" "art controls";
+  grid-template-rows: 1fr 1fr;
+  row-gap: 0;
+}
+.gallery-selection-block { grid-area: selection; align-self: end; min-width: 0; }
+.gallery-page .gallery-controls { grid-area: controls; align-self: start; margin-top: clamp(20px, 4vh, 38px); }
+.gallery-page .gallery-title { padding-bottom: 12px; }
+.gallery-page .gallery-intro { max-width: 23em; min-block-size: auto; text-wrap: pretty; }
+.gallery-page .gallery-progress { margin-top: 9px; }
+.gallery-page .gallery-actions { margin-top: 14px; }
+.gallery-page .gallery-start:active { transform: translateY(1px); }
+.session-bar .redo-btn { margin-inline-start: auto; padding-inline: 8px; }
+.session-tools { position: relative; margin-inline-start: auto; }
+.session-bar .redo-btn + .session-tools { margin-inline-start: 0; }
+.session-tools summary { cursor: pointer; padding: 10px 12px; min-height: 44px; color: var(--ink); }
+.session-tools summary:focus-visible { outline: 2px solid var(--accent); }
+.session-tools[open] summary { color: var(--accent); }
+.session-tools-panel { position: absolute; right: 0; top: 100%; z-index: 10; display: grid; gap: 6px; min-width: 165px; padding: 10px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 10px 22px #33200f29; }
+.session-tools-panel > * { width: 100%; margin: 0; }
+@media (max-width: 860px) {
+  .gallery-page .gallery { grid-template-areas: "selection" "art" "controls"; grid-template-rows: auto auto auto; gap: 12px; }
+  .gallery-page .gallery-title { padding-bottom: 6px; }
+  .gallery-page .gallery-selection-block { width: 100%; }
+  .gallery-page .gallery-controls { width: 100%; margin-top: 0; }
+  .gallery-page .gallery-intro { max-width: none; }
+  .gallery-page .gallery-actions { margin-top: 9px; }
+  .gallery-page .gallery-progress { margin-top: 4px; }
+  .gallery-page .gallery-artwork { width: min(100%, max(78%, calc((100svh - 440px) * 1402 / 1122))); }
+}
+@media (min-width: 861px) {
+  .gallery-page .gallery { grid-template-rows: 38% 62%; }
+}
+@media (max-width: 540px) {
+  .session-bar .making-stages { margin: 0; gap: 4px; font-size: 14px; }
+  .session-bar .making-stages li + li::before { margin-right: 4px; }
+  .session-tools summary { padding-inline: 5px; font-size: 14px; }
+}

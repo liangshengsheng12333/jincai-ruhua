@@ -3,6 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 
 export const PREVIEW_ID = 'B-PREVIEW-002';
+export const RELEASE_VERSION = 'TRIO-FINAL-RC03';
 export const CURRENT_BUILD_ID = 'B-TRIO-007-UX01';
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "B-TRIO-007-UX01",
+  "releaseVersion": "TRIO-FINAL-RC03",
   "mode": "full",
   "seed": "SEED-001",
   "contractVersion": "C1-ESM1",
@@ -19,13 +20,13 @@
         "/assets/artworks/lotus-and-carp/trace.png",
         "/assets/artworks/lotus-and-carp/carve.png",
         "/assets/artworks/lotus-and-carp/plate-1.png",
-        "/assets/artworks/lotus-and-carp/plate-2.png",
-        "/assets/artworks/lotus-and-carp/paint-1-1.png",
-        "/assets/artworks/lotus-and-carp/paint-1-2.png",
-        "/assets/artworks/lotus-and-carp/paint-1-3.png",
-        "/assets/artworks/lotus-and-carp/paint-2-1.png",
-        "/assets/artworks/lotus-and-carp/paint-2-2.png",
-        "/assets/artworks/lotus-and-carp/paint-2-3.png"
+        "/assets/artworks/lotus-and-carp/registered/plate-2.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-1-1.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-1-2.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-1-3.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-2-1.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-2-2.png",
+        "/assets/artworks/lotus-and-carp/registered/paint-2-3.png"
       ]
     },
     {
@@ -38,14 +39,14 @@
         "/assets/artworks/peony-and-bird/line.png",
         "/assets/artworks/peony-and-bird/trace.png",
         "/assets/artworks/peony-and-bird/carve.png",
-        "/assets/artworks/peony-and-bird/plate-1.png",
-        "/assets/artworks/peony-and-bird/plate-2.png",
-        "/assets/artworks/peony-and-bird/paint-1-1.png",
-        "/assets/artworks/peony-and-bird/paint-1-2.png",
-        "/assets/artworks/peony-and-bird/paint-1-3.png",
-        "/assets/artworks/peony-and-bird/paint-2-1.png",
-        "/assets/artworks/peony-and-bird/paint-2-2.png",
-        "/assets/artworks/peony-and-bird/paint-2-3.png"
+        "/assets/artworks/peony-and-bird/registered/plate-1.png",
+        "/assets/artworks/peony-and-bird/registered/plate-2.png",
+        "/assets/artworks/peony-and-bird/registered/paint-1-1.png",
+        "/assets/artworks/peony-and-bird/registered/paint-1-2.png",
+        "/assets/artworks/peony-and-bird/registered/paint-1-3.png",
+        "/assets/artworks/peony-and-bird/registered/paint-2-1.png",
+        "/assets/artworks/peony-and-bird/registered/paint-2-2.png",
+        "/assets/artworks/peony-and-bird/registered/paint-2-3.png"
       ]
     },
     {
@@ -58,14 +59,14 @@
         "/assets/artworks/spring-children/line.png",
         "/assets/artworks/spring-children/trace.png",
         "/assets/artworks/spring-children/carve.png",
-        "/assets/artworks/spring-children/plate-1.png",
-        "/assets/artworks/spring-children/plate-2.png",
-        "/assets/artworks/spring-children/paint-1-1.png",
-        "/assets/artworks/spring-children/paint-1-2.png",
-        "/assets/artworks/spring-children/paint-1-3.png",
-        "/assets/artworks/spring-children/paint-2-1.png",
-        "/assets/artworks/spring-children/paint-2-2.png",
-        "/assets/artworks/spring-children/paint-2-3.png"
+        "/assets/artworks/spring-children/registered/plate-1.png",
+        "/assets/artworks/spring-children/registered/plate-2.png",
+        "/assets/artworks/spring-children/registered/paint-1-1.png",
+        "/assets/artworks/spring-children/registered/paint-1-2.png",
+        "/assets/artworks/spring-children/registered/paint-1-3.png",
+        "/assets/artworks/spring-children/registered/paint-2-1.png",
+        "/assets/artworks/spring-children/registered/paint-2-2.png",
+        "/assets/artworks/spring-children/registered/paint-2-3.png"
       ]
     }
   ],
@@ -157,8 +158,8 @@
     },
     {
       "path": "assets/artworks/lotus-and-carp/art.json",
-      "bytes": 1444,
-      "sha256": "4d7f95cc1bbafce68e1998e3e9783a46f2fb50320404eaa4926f5766226c4e1e"
+      "bytes": 1521,
+      "sha256": "0d05fa4b6fbaf157cd714d784eb4adec5a03f685dafb7965124976d26035caab"
     },
     {
       "path": "assets/artworks/lotus-and-carp/carve.png",
@@ -177,8 +178,8 @@
     },
     {
       "path": "assets/artworks/lotus-and-carp/manifest.json",
-      "bytes": 3587,
-      "sha256": "5aba12df0c161ad27bb25117fa51d7ff0d7456779b275457506a0ca82e938174"
+      "bytes": 5337,
+      "sha256": "807095d063f238ffc38bafe278f3c58b8497fcf23b674ed524e8b6c700498701"
     },
     {
       "path": "assets/artworks/lotus-and-carp/overview.png",
@@ -236,6 +237,41 @@
       "sha256": "6514e9357c271c54683575ca3d3ad4a3e699923f262076ec3388bea4d4b23797"
     },
     {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-1-1.png",
+      "bytes": 14061,
+      "sha256": "2707f6d147a01a4a7fec966607ed85b20d569a6c5eba125ae46b090f4edc38c4"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-1-2.png",
+      "bytes": 12621,
+      "sha256": "470236ac6419f9501fa12cd252e2fc8b881ba5c69aed21009010296b0784b863"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-1-3.png",
+      "bytes": 18006,
+      "sha256": "9a18b624649319caeb9011c5b4e0fdf596f42df87b6026332941587786bcfa77"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-2-1.png",
+      "bytes": 23288,
+      "sha256": "276387001d529bd69e1cd8dbd4ba17a1ad6c29db9ddd73cdffa2cd8c4490b413"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-2-2.png",
+      "bytes": 20063,
+      "sha256": "c3396fa20f80aaafdbeb60e2c559bacd54891d6daf45d99a6962371345b6ca85"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/paint-2-3.png",
+      "bytes": 20552,
+      "sha256": "2f8f5d2341c393fd6d79e85383f1c44732195412f1738f97235f6332cb238aef"
+    },
+    {
+      "path": "assets/artworks/lotus-and-carp/registered/plate-2.png",
+      "bytes": 1814122,
+      "sha256": "39af511a3e3e9c89a37433e4c166f109edacfd8dc452e49d7b4ce305b41ea31e"
+    },
+    {
       "path": "assets/artworks/lotus-and-carp/thumbnail.png",
       "bytes": 307943,
       "sha256": "79c1df6bb2ceaf0619ea2d34e6c9a3fbdfc705548892763e2382aa064dc30bce"
@@ -247,8 +283,8 @@
     },
     {
       "path": "assets/artworks/peony-and-bird/art.json",
-      "bytes": 1451,
-      "sha256": "63d03f86a2bbf2cb6d360c26d02558543093f40def956183b1763676c2a5ade8"
+      "bytes": 1539,
+      "sha256": "770ca30cf8adce4f70681095de1f0d2c011b8d45c15b12caf2a0f35a0be93acf"
     },
     {
       "path": "assets/artworks/peony-and-bird/carve.png",
@@ -267,8 +303,8 @@
     },
     {
       "path": "assets/artworks/peony-and-bird/manifest.json",
-      "bytes": 3530,
-      "sha256": "f101b2297695a7d70cc2613cca8b0abfef00730315d94c544553dc4205742cd1"
+      "bytes": 5480,
+      "sha256": "d84953ba712553804fa101d1c68d0db749f229072b5829754586bcd7709c0614"
     },
     {
       "path": "assets/artworks/peony-and-bird/overview.png",
@@ -326,6 +362,46 @@
       "sha256": "4f356bbf704db9b82de22f67ceb79476a2a351362c1313d76bf424434de6107f"
     },
     {
+      "path": "assets/artworks/peony-and-bird/registered/paint-1-1.png",
+      "bytes": 34977,
+      "sha256": "28c8d321dc01c0aa26cbc873c18e739c72fd63f63d5f1064cef5d004ada4c840"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/paint-1-2.png",
+      "bytes": 35739,
+      "sha256": "7fc54f493849e3a45d9eeb48821f537a7c60c245a98904d152d39832545f9342"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/paint-1-3.png",
+      "bytes": 36793,
+      "sha256": "d3d3d834a87f6f67d690858e384697a8f1bc76fb88303f55cf4c52d3dafd6d8d"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/paint-2-1.png",
+      "bytes": 32321,
+      "sha256": "1fe33827a52969c63b4211220f8988d393f653f90edec371fd85295b408ffbd4"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/paint-2-2.png",
+      "bytes": 31140,
+      "sha256": "30208ca3e6ff2ab4646153934fb462c1d5cf6456beb458e2f532142eb5da1879"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/paint-2-3.png",
+      "bytes": 32606,
+      "sha256": "9634f9e0a91911cd1c7c2d1cbec001ee9bcaa8eb6a006a40becd635f6369492b"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/plate-1.png",
+      "bytes": 560617,
+      "sha256": "a9ea04f470dc79c07e07d97785e53423b851ddc27d11a1e06c60c8a84f0c55fa"
+    },
+    {
+      "path": "assets/artworks/peony-and-bird/registered/plate-2.png",
+      "bytes": 2017697,
+      "sha256": "a021037c503761c9fcd8707d81d97d0d39bdcbccbd8a07eb2948d1291174a878"
+    },
+    {
       "path": "assets/artworks/peony-and-bird/thumbnail.png",
       "bytes": 304633,
       "sha256": "886f4841c8cceb1cb8191c453e15ca0b419abd14a6ea043c0534f0f645501125"
@@ -337,8 +413,8 @@
     },
     {
       "path": "assets/artworks/spring-children/art.json",
-      "bytes": 1480,
-      "sha256": "a9814ba85ec0386be90b2b34aa6152c4a1be04a38a5567e6226fd32c0d0f8324"
+      "bytes": 1568,
+      "sha256": "48aabad359c5dedee7fc96f0a29165b93f3e03d093f159282d54746c589e8bd2"
     },
     {
       "path": "assets/artworks/spring-children/carve.png",
@@ -357,8 +433,8 @@
     },
     {
       "path": "assets/artworks/spring-children/manifest.json",
-      "bytes": 3542,
-      "sha256": "c4adc846b226827705db4234018a2c3cc2b2b5d54b80d8e60b80924a02f091ca"
+      "bytes": 5492,
+      "sha256": "923b9874f583c730251e063a53920865dab51b45fe6fe87a812b46941d4c40b3"
     },
     {
       "path": "assets/artworks/spring-children/overview.png",
@@ -416,6 +492,46 @@
       "sha256": "3be531a1119585ebddcb3d60dabca1f5f1c8e06fae88239a28f1d32a86afcd03"
     },
     {
+      "path": "assets/artworks/spring-children/registered/paint-1-1.png",
+      "bytes": 84386,
+      "sha256": "375bd2c8a8951d11f40a192fe8c6b4e01c140335c747914e4ea384c061d57599"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/paint-1-2.png",
+      "bytes": 77168,
+      "sha256": "ec5d91e51ca22378e4625e7ca5691840595c0f5577e2265c33ddcfd4c6f26b12"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/paint-1-3.png",
+      "bytes": 79945,
+      "sha256": "09f135c7bbbf85ba0ca642bb1fe1711fd3de99fbfce9a86dbc32bd65219f3632"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/paint-2-1.png",
+      "bytes": 25814,
+      "sha256": "2baba7188fef9ba8f99778ceac9c8f3b14d1928c2e790f5c6256a73ba996e72d"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/paint-2-2.png",
+      "bytes": 25663,
+      "sha256": "f5928b95ffcb8a86cef3accad009c92d37d98724e7d17248a68c8e4172ff21a8"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/paint-2-3.png",
+      "bytes": 24062,
+      "sha256": "973bcaf226485fae91040837761512c4d47d29a043369c3f66759f7b8ed94b29"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/plate-1.png",
+      "bytes": 211619,
+      "sha256": "a5cae34fb40eef872227055f82b5900eeb12f80cee26bfc26b006ec63f170095"
+    },
+    {
+      "path": "assets/artworks/spring-children/registered/plate-2.png",
+      "bytes": 2285938,
+      "sha256": "0684b651a8bd9715e4914539faee442eca97d03542679e7b3c9dc218963394d6"
+    },
+    {
       "path": "assets/artworks/spring-children/thumbnail.png",
       "bytes": 285269,
       "sha256": "3668f12720b886c60749e9a098d2d2a47907adaf20d1a9d208051ad5f3d6d987"
@@ -424,6 +540,31 @@
       "path": "assets/artworks/spring-children/trace.png",
       "bytes": 2912055,
       "sha256": "f2c36d18b1a46b0296794ab339a2506155d2c0ef89581e0812bb813e84305eb5"
+    },
+    {
+      "path": "assets/opening/roller-left.webp",
+      "bytes": 245636,
+      "sha256": "8b446932b02181f9845c481bf451e14aa6d880f0ac120d4356b888e53bc5d29e"
+    },
+    {
+      "path": "assets/opening/roller-right.webp",
+      "bytes": 244956,
+      "sha256": "d5994b782b18abcb08c2f07d8abadb01b8f20623ff727b1df0d7dd698de0fda1"
+    },
+    {
+      "path": "assets/opening/tie.webp",
+      "bytes": 163216,
+      "sha256": "bb351a8750f19db873f40dce497c489e5e8d4283152265637fbc2008be5c1791"
+    },
+    {
+      "path": "assets/opening/vellum-ground.webp",
+      "bytes": 121602,
+      "sha256": "662d4017f755602e7f3bdd7746da1871cf799ea739ad24bdba64da2d227a67aa"
+    },
+    {
+      "path": "assets/opening/vellum-mount.webp",
+      "bytes": 280730,
+      "sha256": "3d4a40253a855d8b16761808c13b6f89d838f538850c457f083304631b682017"
     },
     {
       "path": "assets/seal.svg",
@@ -502,8 +643,8 @@
     },
     {
       "path": "content/catalog.mjs",
-      "bytes": 53785,
-      "sha256": "07979f8f1730a56cbce61507d314ff09a06bb5ca1801091f501e7e872a36e97a"
+      "bytes": 52962,
+      "sha256": "47cdb4b906d1488b34a16c92e4d403ed1ce2c1890a85d8e099208b1947360ace"
     },
     {
       "path": "content/content.mjs",
@@ -512,8 +653,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2397,
-      "sha256": "0889ffe04befea93cb2059a55136ba313dcea195672590f9405985764a170456"
+      "bytes": 2932,
+      "sha256": "b30e56e0527e229de17b4b8ad04ebadff3ed63c7f87b942e54dfb73811247edd"
     },
     {
       "path": "src/app/audio.mjs",
@@ -532,8 +673,8 @@
     },
     {
       "path": "src/app/gallery.mjs",
-      "bytes": 4088,
-      "sha256": "62861c74caff87f392b91bbbd7e0e19bf9beb7e0547618e89038cb8ef3fd631b"
+      "bytes": 5074,
+      "sha256": "ed2e74054035d205f9a59a7da7a3ef2e8c3afc22d01c2a8530e088962fb529eb"
     },
     {
       "path": "src/app/launcher.mjs",
@@ -542,13 +683,18 @@
     },
     {
       "path": "src/app/main.mjs",
-      "bytes": 26048,
-      "sha256": "cd97dfdd4e92069ab8ea5db06fefdbb3998483906ea3cd2cf0eac1f2719780a9"
+      "bytes": 30528,
+      "sha256": "f8be81d304c03d3aeb9d3d1767c13102c43cc47825f84ce2fe12d2e56894633a"
     },
     {
       "path": "src/app/motion.mjs",
-      "bytes": 1568,
-      "sha256": "5d1c3b9bd92ce81dc35c8e0a5dc080fb20a13d491309dc0ad709bed82d21ab05"
+      "bytes": 3793,
+      "sha256": "1683263d5e46f0d647b2434bce36e9a98c98205adc9afbd9dba45aa5c14b81fb"
+    },
+    {
+      "path": "src/app/opening-scroll.mjs",
+      "bytes": 6898,
+      "sha256": "67ab0b5513dfb3c8a655cefa6fcd882fa203f8ea33d2d39264f37ff05939f06c"
     },
     {
       "path": "src/app/resources.mjs",
@@ -557,13 +703,28 @@
     },
     {
       "path": "src/app/theme.mjs",
-      "bytes": 1967,
-      "sha256": "8b755c97e0806962c2d81ed7e06549ee90748ea499d3d99e130912be3eac2f1e"
+      "bytes": 2463,
+      "sha256": "8d84fc30858104fe6f497ea035205aee9f1c4890407edf4580ac45da0347084b"
+    },
+    {
+      "path": "src/features/blessing/details.mjs",
+      "bytes": 8311,
+      "sha256": "eb42e7fe09850cc46d7c6bd61a904efeb29c431fc9ede37a080513ed86722a36"
+    },
+    {
+      "path": "src/features/blessing/index.mjs",
+      "bytes": 7579,
+      "sha256": "5fa082caf0a1ee506c59bac3900ef5f518e7137444376c948c89032bc837db64"
+    },
+    {
+      "path": "src/features/blessing/style.css",
+      "bytes": 4412,
+      "sha256": "26da782a4b89f1e587c7bd10f70f5b2a8cbe554c9ea916b8f3ef6a8be02b6cfe"
     },
     {
       "path": "src/features/painting/index.mjs",
-      "bytes": 7344,
-      "sha256": "c74f30233f0d37c4c451fea1f9e8ac20cfc1b51ee3a5e563df1a04385c329360"
+      "bytes": 7435,
+      "sha256": "fadeaa034978cc102de09253fd7ae40117dd1ad2319c3ecb99a1992c132ab5e8"
     },
     {
       "path": "src/features/painting/model.mjs",
@@ -576,9 +737,24 @@
       "sha256": "1d7ba803fb6df1316a89853d40302dabb40dfdead6bc70fb234b0eda5b23cb22"
     },
     {
+      "path": "src/features/print-layers/index.mjs",
+      "bytes": 5195,
+      "sha256": "beff863e80588a3900c2dac850f45b7e0deb66b5def8004acc92a0811d8b7d69"
+    },
+    {
+      "path": "src/features/print-layers/notes.mjs",
+      "bytes": 1719,
+      "sha256": "0e87891783af7dfbd7a1225a0d432291d93bf4ae6cb0d6a08a87be06b807cb94"
+    },
+    {
+      "path": "src/features/print-layers/style.css",
+      "bytes": 3628,
+      "sha256": "9b5d8defc218bf5bc0f877b351cdbc15d45a595af7dbdd34cbd1682fb3031967"
+    },
+    {
       "path": "src/features/printing/index.mjs",
-      "bytes": 5835,
-      "sha256": "500ad27f081fc82fb624646ba5aac1abbeb97bddc7b7a21c55911f9b0737cacf"
+      "bytes": 10043,
+      "sha256": "e621b383efc8656b140feff297f51e4cc1b3c805026480f08de4e03a899770c6"
     },
     {
       "path": "src/features/read/index.mjs",
@@ -586,14 +762,59 @@
       "sha256": "558ca2dcb11afe9d07cfcb4aa1b1940b25b0155bac4bde536c4c8e87a39d1a4f"
     },
     {
+      "path": "src/features/result/card-controls.mjs",
+      "bytes": 6236,
+      "sha256": "bbade2a948f785031795bc09638b35d957be4f477ac39435b988a972b8933f72"
+    },
+    {
+      "path": "src/features/result/drafts.mjs",
+      "bytes": 3670,
+      "sha256": "ee984d4c657b000f81bfa4c11c99914aff9949b7d79cbd23efc435e6df483396"
+    },
+    {
       "path": "src/features/result/export.mjs",
-      "bytes": 5178,
-      "sha256": "bf6f0e0996215aae4fd008130e15c1548f1e0b07033fbc90290ca743fcaed8f5"
+      "bytes": 6621,
+      "sha256": "852ecd786848dd62505d45de7641412dd5525a4e8c9815607988920166e318f2"
+    },
+    {
+      "path": "src/features/result/full-image.html",
+      "bytes": 1560,
+      "sha256": "76b352e819cf9bba04000b1b229ca00a08fc8798de72829f1b0034d3e4f0eb5f"
+    },
+    {
+      "path": "src/features/result/full-image.mjs",
+      "bytes": 1229,
+      "sha256": "94c5d360a482856814d085c3f9398974b581cc484aa8e5bd6219ce5c3a45b40a"
     },
     {
       "path": "src/features/result/index.mjs",
-      "bytes": 6709,
-      "sha256": "5e7a563ad917fd7e87f9c44228a0df0891506fea305bb817ebec9958a25b379e"
+      "bytes": 2927,
+      "sha256": "2c5e648263a40532083074bbc899f66bacc64d5f9d4be24a530966c7fa325c19"
+    },
+    {
+      "path": "src/features/result/inscription.mjs",
+      "bytes": 1103,
+      "sha256": "d0e21190762690d36d9951ba07744a61f3febfc3d79a0da38410900ff9695215"
+    },
+    {
+      "path": "src/features/result/lotus.mjs",
+      "bytes": 6944,
+      "sha256": "bab8290aa6b7b4fcc00b262ffefd8fc2cb6e6a0d07d1515b035f1188199ae81c"
+    },
+    {
+      "path": "src/features/result/seal-editor.mjs",
+      "bytes": 12704,
+      "sha256": "2f4ebf9b2403591d3b537a37916019f8d8349549562179781e13b6aacab2d2ab"
+    },
+    {
+      "path": "src/features/result/seal.css",
+      "bytes": 7824,
+      "sha256": "ac0a2d4f3808710b5c266f6acb899d9b7dfe3abc957b4c4aaf0a1e2447e7aa12"
+    },
+    {
+      "path": "src/features/result/seals.mjs",
+      "bytes": 7682,
+      "sha256": "dc96a4d0e80711251d045dcd2d255659249585fe9e5a62369c653b82ea334c4d"
     },
     {
       "path": "src/features/sources/index.mjs",
@@ -611,9 +832,44 @@
       "sha256": "e6d50bb8928d77c0a7f70dcb7443996bc614a497cdd2a8c37c1acde40e79ffeb"
     },
     {
+      "path": "src/shared/exhibit-workbench.css",
+      "bytes": 2081,
+      "sha256": "515e1d7d0e44459f6f2b3f6e9818cd5b6bb85803907fc5e90d53dcea3d64dd35"
+    },
+    {
+      "path": "src/shared/exhibition.css",
+      "bytes": 8028,
+      "sha256": "422518db3af92c82ce767ae17b485f83ed02d7bd6464482a83fbc02d3ab80f3b"
+    },
+    {
+      "path": "src/shared/gallery-workshop.css",
+      "bytes": 2290,
+      "sha256": "6bf90463b78f4c29c2717052a7a024a84e1d74e07b40e17b4b0f7f78b387f4c5"
+    },
+    {
       "path": "src/shared/layout.css",
       "bytes": 3712,
       "sha256": "de250765de0951cfeba4683c6effdfd7272f129af74464bd18ba1fa92595e7e2"
+    },
+    {
+      "path": "src/shared/lotus-print.css",
+      "bytes": 3743,
+      "sha256": "1424957fc333588ded856c56ab4911e2edd3ad0f2ec488eb91396dede115daa7"
+    },
+    {
+      "path": "src/shared/lotus-result.css",
+      "bytes": 3623,
+      "sha256": "4cb0cfdb071add065ca90a56782bac41a8f447e5dcf7430b359d702480674c9e"
+    },
+    {
+      "path": "src/shared/opening-scroll.css",
+      "bytes": 14242,
+      "sha256": "f74407eabc647df8d078e65f2febc132b19ce36d051eddf072f9554245ba533e"
+    },
+    {
+      "path": "src/shared/paper-palettes.mjs",
+      "bytes": 448,
+      "sha256": "3c57c69a15e286efafb4a4ee20098c23e3b279c11bcf1e1f73d66d9b0be05d15"
     },
     {
       "path": "src/shared/theme-parchment.css",
@@ -627,8 +883,8 @@
     },
     {
       "path": "src/shared/theme-switch.css",
-      "bytes": 4510,
-      "sha256": "67d11731084ab721fdc3e1ea692337f71c75bce41cd37025b319542f40eced80"
+      "bytes": 4695,
+      "sha256": "af8e45d519114b7e58ff47b0b2bcf2f7857845359b5bfc97bfa9149228b2375f"
     },
     {
       "path": "src/shared/ui.mjs",
@@ -637,8 +893,8 @@
     },
     {
       "path": "src/shared/workbench.css",
-      "bytes": 9634,
-      "sha256": "b129bd7bfb77971b9d53ec1a4472d57be6caf179949552946158106d9a5f436c"
+      "bytes": 9781,
+      "sha256": "b79994fbbd421bcda6be95ea016c22a6c16062658d0e865773eff2cb30aacec0"
     },
     {
       "path": "src/shared/workbench.mjs",

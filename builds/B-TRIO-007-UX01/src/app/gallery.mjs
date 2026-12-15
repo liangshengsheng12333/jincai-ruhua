@@ -1,72 +1,89 @@
 import {el} from '../shared/ui.mjs';
 
 const progress = {
-  idle:['几分钟完成一幅', '开始体验'],
+  idle:['两版套色后，亲手添彩、盖印留款。', '开始制作'],
   printing:['套印进度已保留', '继续套印'],
+  printed:['双版已印好', '查看套印'],
   painting:['正在局部彩绘', '继续彩绘'],
   complete:['这幅画已完成', '查看成画']
 };
 
-const opening = {
-  title:'津彩入画 · 杨柳青年画体验工坊',
-  lead:'选一幅喜欢的年画，试试套印对位，再为局部添彩。',
-  steps:['选画', '套印', '彩绘', '看成画']
+const intros = {
+  'lotus-and-carp':'套印抱鱼童子与莲花，再为童子的双颊和鲤鱼的鳞片添彩。',
+  'peony-and-bird':'套印牡丹与枝叶的主色，再细绘花心和鸟翼。',
+  'spring-children':'套印两层主色，再为童子的袖口与兔形花灯添彩。'
 };
 
-function createOpening() {
-  const section = el('section', undefined, {class:'gallery-opening', 'aria-labelledby':'opening-title'});
-  const copy = el('div', undefined, {class:'opening-copy'});
-  copy.append(
-    el('h1', opening.title, {id:'opening-title', class:'opening-title'}),
-    el('p', opening.lead, {class:'opening-lead'})
-  );
-  const steps = el('ol', undefined, {class:'opening-steps', 'aria-label':'体验顺序'});
-  for (const step of opening.steps) steps.append(el('li', step));
-  section.append(copy, steps);
-  return section;
-}
-
-function picture(src, alt, small = false) {
-  const mat = el('div', undefined, {class:small ? 'gallery-thumbnail' : 'gallery-mount'});
-  const img = el('img', undefined, {src, alt, draggable:'false'});
-  const warning = el('p', small ? '画稿未载入' : '画稿未能载入，请重新加载。', {class:'gallery-image-error'});
-  warning.hidden = true;
+function createArtwork({overviewSrc, overviewAlt, art}, onShowLayers) {
+  const mount = el('div', undefined, {class:'gallery-mount'});
+  const img = el('img', undefined, {
+    alt:overviewAlt, width:art.width, height:art.height, draggable:'false', fetchpriority:'high', tabindex:'-1'
+  });
+  img.hidden = true;
+  const warning = el('div', undefined, {class:'gallery-image-error'});
+  const status = el('p', undefined, {role:'status'});
   const retry = el('button', '重新加载画稿', {type:'button', class:'quiet'});
-  if (!small) warning.append(retry);
+  retry.hidden = true;
+  warning.append(status, retry);
+
   img.addEventListener('error', () => {
     img.hidden = true;
-    warning.hidden = false;
+    status.textContent = '画稿暂时无法显示。';
+    retry.hidden = false;
   });
   img.addEventListener('load', () => {
-    warning.hidden = true;
     img.hidden = false;
+    status.textContent = '';
+    if (document.activeElement === retry) img.focus({preventScroll:true});
+    retry.hidden = true;
   });
-  retry.onclick = () => { img.src = src; };
-  mat.append(img, warning);
-  return mat;
+  retry.onclick = () => {
+    const url = new URL(overviewSrc, document.baseURI);
+    url.searchParams.set('retry', Date.now());
+    status.textContent = '正在重新加载画稿…';
+    img.src = url.href;
+  };
+  img.src = overviewSrc;
+
+  mount.append(img, warning);
+  const figure = el('figure', undefined, {class:'gallery-artwork'});
+  const caption = el('figcaption', 'AI 年画教学图');
+  if (onShowLayers) {
+    const explore = el('button', '拆版看印色', {type:'button', class:'print-layers-entry', 'aria-haspopup':'dialog'});
+    explore.onclick = onShowLayers;
+    caption.prepend(explore);
+  }
+  figure.append(mount, caption);
+  return figure;
 }
 
-export function createGallery({artworks, selectedId, phases, onSelect, onStart, onLearn}) {
-  const content = artworks.find(item => item.artworkId === selectedId);
-  const page = el('div', undefined, {class:'gallery-page'});
-  const gallery = el('section', undefined, {class:'gallery', 'aria-label':'选择年画'});
-  const figure = el('figure', undefined, {class:'gallery-artwork'});
-  const caption = el('figcaption');
-  caption.append(el('span', content.title + ' · 全幅'), el('span', '题材教学图'));
-  figure.append(picture(content.overviewSrc, content.overviewAlt), caption);
-  const controls = el('div', undefined, {class:'gallery-controls'});
+function createSelection(artworks, selectedId, phases, onSelect) {
   const field = el('fieldset', undefined, {class:'gallery-selection'});
-  field.append(el('legend', '选一幅年画'));
-  const cards = el('div', undefined, {class:'gallery-choices'});
+  field.append(el('legend', '选一幅年画', {class:'gallery-selection-label'}));
+  const choices = el('div', undefined, {class:'gallery-choices'});
   for (const item of artworks) {
-    const choice = el('label', undefined, {class:'gallery-choice'});
-    const input = el('input', undefined, {type:'radio', name:'artwork', value:item.artworkId, 'aria-label':item.title});
+    const phase = phases?.get(item.artworkId);
+    const phaseState = phase === 'complete' ? 'complete' : phase && phase !== 'idle' ? 'making' : 'idle';
+    const choice = el('label', undefined, {class:'gallery-choice', 'data-phase-state':phaseState});
+    const input = el('input', undefined, {type:'radio', name:'artwork', value:item.artworkId});
     input.checked = item.artworkId === selectedId;
     input.addEventListener('change', () => { if (input.checked) onSelect(item.artworkId); });
-    choice.append(input, picture(item.art.thumbnail || item.overviewSrc, '', true), el('span', item.title, {class:'gallery-choice-name', 'aria-hidden':'true'}));
-    cards.append(choice);
+    choice.append(input, el('span', item.title, {class:'gallery-choice-name'}));
+    choices.append(choice);
   }
-  field.append(cards);
+  field.append(choices);
+  return field;
+}
+
+export function createGallery({artworks, selectedId, phases, onSelect, onStart, onLearn, onShowLayers, onFindBlessing}) {
+  const content = artworks.find(item => item.artworkId === selectedId);
+  const page = el('div', undefined, {class:'gallery-page'});
+  const gallery = el('section', undefined, {class:'gallery', 'aria-labelledby':'gallery-title'});
+  const selection = el('div', undefined, {class:'gallery-selection-block'});
+  const title = el('h1', '杨柳青年画展', {
+    id:'gallery-title', class:'gallery-title', 'data-opening-focus':'', tabindex:'-1'
+  });
+  const controls = el('div', undefined, {class:'gallery-controls'});
   const [state, label] = progress[phases.get(selectedId)] || ['画稿配置暂不可用', '重新打开这幅'];
   const start = el('button', label, {type:'button', class:'primary gallery-start'});
   start.onclick = event => {
@@ -80,9 +97,19 @@ export function createGallery({artworks, selectedId, phases, onSelect, onStart, 
     learn.onclick = onLearn;
     actions.append(learn);
   }
-  controls.append(field, el('h2', content.title, {class:'gallery-artwork-title'}), el('p', content.intro, {class:'gallery-intro'}),
-    el('p', state, {class:'gallery-progress', role:'status'}), actions);
-  gallery.append(figure, controls);
-  page.append(createOpening(), gallery);
+  if (onFindBlessing) {
+    const find = el('button', '画中找祝福', {type:'button', class:'quiet gallery-learn'});
+    find.onclick = onFindBlessing;
+    actions.append(find);
+  }
+  controls.append(
+    el('h2', content.title, {class:'gallery-artwork-title'}),
+    el('p', intros[selectedId] || content.intro, {class:'gallery-intro'}),
+    el('p', state, {class:'gallery-progress', role:'status'}),
+    actions
+  );
+  selection.append(title, createSelection(artworks, selectedId, phases, onSelect));
+  gallery.append(selection, createArtwork(content, onShowLayers && (() => onShowLayers(label))), controls);
+  page.append(gallery);
   return page;
 }

@@ -1,0 +1,141 @@
+dialog.blessing-dialog {
+  width: min(1000px, calc(100% - 24px));
+  max-height: 94dvh;
+  padding: clamp(14px, 2.4vw, 30px);
+  border: 1px solid var(--paper-rule);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.blessing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.blessing-head h2 { font: 600 clamp(22px, 3vw, 32px)/1.3 var(--serif); }
+.blessing-head h2:focus { outline: none; }
+.blessing-head button { flex-shrink: 0; }
+.blessing-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-areas: 'art guide' 'art closeups';
+  grid-template-rows: auto 1fr;
+  gap: 16px clamp(16px, 2.8vw, 30px);
+  align-items: start;
+}
+.blessing-art { grid-area: art; min-width: 0; }
+.blessing-guide { grid-area: guide; min-width: 0; }
+.blessing-board {
+  position: relative;
+  isolation: isolate;
+  outline: 1px solid var(--paper-rule);
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.blessing-feedback[data-complete] ~ .blessing-actions { margin-top: 12px; }
+.blessing-body:has(.blessing-feedback[data-complete]) .blessing-board { cursor: default; }
+.blessing-board img { display: block; width: 100%; height: auto; user-select: none; }
+.blessing-art figcaption { margin-top: 8px; color: var(--muted); }
+.blessing-board .blessing-hit {
+  position: absolute;
+  min-height: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.blessing-board .blessing-hit[aria-disabled="true"] { cursor: default; }
+.blessing-pin {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #183b31;
+  background: rgb(255 255 255 / 16%);
+}
+.blessing-hit:focus-visible + .blessing-pin {
+  display: block;
+  outline: 2px dashed #183b31;
+  outline-offset: 4px;
+}
+.blessing-hit[aria-disabled="true"] + .blessing-pin { display: none; }
+.blessing-outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.blessing-outlines > * {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.blessing-outlines path { stroke: #fffdf4; stroke-width: 6px; }
+.blessing-outlines polygon { stroke: #183b31; stroke-width: 2.5px; }
+.blessing-art figcaption, .blessing-found-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.blessing-found-names span {
+  padding: 1px 7px;
+  background: #e4eee8;
+  color: #183b31;
+  font-weight: 650;
+}
+.blessing-count { font: 600 14px/1.5 var(--sans); color: var(--muted); }
+.blessing-guide h3 { margin-block: 6px; font: 600 clamp(22px, 3.2vw, 34px)/1.24 var(--serif); }
+.blessing-feedback[data-complete] h3 { color: var(--accent); }
+.blessing-message { min-block-size: 3.2em; line-height: 1.6; }
+.blessing-keys { margin-block: 10px; font-size: 14px; color: var(--muted); }
+.blessing-feedback[data-complete] + .blessing-keys { display: none; }
+.blessing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.blessing-error { display: grid; place-content: center; gap: 10px; min-height: 160px; }
+.blessing-closeups {
+  grid-area: closeups;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.blessing-closeup-image {
+  position: relative;
+  overflow: hidden;
+  background: #fbe8cc;
+  outline: 1px solid var(--paper-rule);
+}
+.blessing-closeup-image img { position: absolute; max-width: none; height: auto; user-select: none; }
+.blessing-closeup figcaption { margin-top: 5px; font-size: 15px; line-height: 1.4; }
+@media (max-width: 700px) {
+  .blessing-head { margin-bottom: 10px; }
+  .blessing-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'guide' 'art' 'closeups';
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .blessing-guide h3 { margin-block: 3px; }
+  .blessing-closeup-image { max-height: 175px; }
+}
+@media (max-width: 700px) and (pointer: coarse) {
+  .blessing-keys { display: none; }
+  .blessing-actions { margin-top: 6px; }
+}

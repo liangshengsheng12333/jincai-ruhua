@@ -6,7 +6,7 @@ if ! command -v node >/dev/null 2>&1; then
   read -r '?按回车关闭窗口。'
   exit 1
 fi
-node tools/start.mjs --open
+node tools/start.mjs --port 4174 --open
 result=$?
 if (( result != 0 )); then read -r '?按回车关闭窗口。'; fi
 exit "$result"

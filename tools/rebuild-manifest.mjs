@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CURRENT_BUILD_ID, listFiles, sha256, verifyArtworkCatalog, verifyBuild } from './build-files.mjs';
+import { CURRENT_BUILD_ID, RELEASE_VERSION, listFiles, sha256, verifyArtworkCatalog, verifyBuild } from './build-files.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -27,6 +27,7 @@ for (const rel of filePaths) {
 const buildManifest = {
   schemaVersion: 1,
   id: CURRENT_BUILD_ID,
+  releaseVersion: RELEASE_VERSION,
   mode: 'full',
   seed: 'SEED-001',
   contractVersion: 'C1-ESM1',
